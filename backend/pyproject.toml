@@ -11,6 +11,10 @@ dependencies = [
     "pydantic>=2.9",
     "pydantic-settings>=2.6",
     "sqlalchemy>=2.1",
+    "numpy>=2.0",
+    "pillow>=11",
+    "pillow-heif>=0.21",
+    "opencv-python-headless>=4.10",
 ]
 
 [project.optional-dependencies]
