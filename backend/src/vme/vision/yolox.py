@@ -43,11 +43,15 @@ class YoloxDetector:
         boxes, scores, classes = self._decode(output[0], min_confidence)
         if not len(boxes):
             return []
-        keep = _suppress(boxes, scores, classes, _NMS_IOU)
+        # cv2 expects x, y, width, height. Batched NMS only suppresses within a class.
+        xywh = np.concatenate([boxes[:, :2], boxes[:, 2:] - boxes[:, :2]], axis=1)
+        keep = cv2.dnn.NMSBoxesBatched(
+            xywh.tolist(), scores.tolist(), classes.tolist(), min_confidence, _NMS_IOU
+        )
         height, width = image.shape[:2]
         limits = np.array([width, height, width, height], dtype=np.float32)
         found = []
-        for index in keep:
+        for index in np.asarray(keep, dtype=int).ravel():
             x1, y1, x2, y2 = np.clip(boxes[index] / scale / limits, 0.0, 1.0).tolist()
             if x2 - x1 > 1e-4 and y2 - y1 > 1e-4:
                 label = COCO_LABELS[int(classes[index])]
@@ -67,32 +71,6 @@ class YoloxDetector:
         half = np.exp(raw[:, 2:4]) * stride / 2
         corners = np.concatenate([centers - half, centers + half], axis=1)
         return corners.astype(np.float32), np.minimum(scores[strong], 1.0), classes[strong]
-
-
-def _suppress(
-    boxes: npt.NDArray[np.float32],
-    scores: npt.NDArray[np.float32],
-    classes: npt.NDArray[np.int64],
-    threshold: float,
-) -> list[int]:
-    """Greedy non-maximum suppression within each class."""
-    keep: list[int] = []
-    for index in scores.argsort()[::-1]:
-        overlaps = (
-            classes[index] == classes[other] and _overlap(boxes[index], boxes[other]) > threshold
-            for other in keep
-        )
-        if not any(overlaps):
-            keep.append(int(index))
-    return keep
-
-
-def _overlap(a: npt.NDArray[np.float32], b: npt.NDArray[np.float32]) -> float:
-    width = min(a[2], b[2]) - max(a[0], b[0])
-    height = min(a[3], b[3]) - max(a[1], b[1])
-    shared = max(width, 0.0) * max(height, 0.0)
-    union = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - shared
-    return float(shared / union) if union > 0 else 0.0
 
 
 def letterbox(image: RgbArray, size: int) -> tuple[npt.NDArray[np.float32], float]:
