@@ -21,14 +21,14 @@ from vme.vision.vocabulary import DEPICTIONS, LIVING
 _MOTION_STEP_MS = 60
 # With analyzed frames further apart than this, flow has too much to bridge.
 _MAX_FLOW_INTERVAL_MS = 2_500
-_MAX_MISSES = 3
+_MAX_MISSES = 2
 _MIN_VISIBLE = 0.3
-_MIN_MATCH = 0.3
+_MIN_MATCH = 0.35
 # Appearance similarity runs from about 0.6 for unrelated objects to 1.
 _LOOK_FLOOR = 0.6
 _SAME_LOOK = 0.9
 _LONE_SIGHTING_CONFIDENCE = 0.5
-_PATH_TOLERANCE = 0.002
+_PATH_TOLERANCE = 0.004
 _EDGE = 0.01
 _ALTERNATIVES = 5
 # Furniture this large never fits in view, so its looks change as the camera moves.
