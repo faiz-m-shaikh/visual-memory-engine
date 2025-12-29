@@ -3,9 +3,18 @@
 import threading
 from collections import OrderedDict
 from collections.abc import Hashable
+from dataclasses import dataclass
 from typing import Generic, TypeVar
 
 V = TypeVar("V")
+
+
+@dataclass(frozen=True, slots=True)
+class CacheStats:
+    size: int
+    capacity: int
+    hits: int
+    misses: int
 
 
 class LruCache(Generic[V]):
@@ -23,6 +32,8 @@ class LruCache(Generic[V]):
         self._entries: OrderedDict[Hashable, V] = OrderedDict()
         self._lock = threading.Lock()
         self._version = 0
+        self._hits = 0
+        self._misses = 0
 
     @property
     def version(self) -> int:
@@ -32,8 +43,10 @@ class LruCache(Generic[V]):
     def get(self, key: Hashable) -> V | None:
         with self._lock:
             if key not in self._entries:
+                self._misses += 1
                 return None
             self._entries.move_to_end(key)
+            self._hits += 1
             return self._entries[key]
 
     def put(self, key: Hashable, value: V, version: int) -> None:
@@ -49,3 +62,7 @@ class LruCache(Generic[V]):
         with self._lock:
             self._version += 1
             self._entries.clear()
+
+    def stats(self) -> CacheStats:
+        with self._lock:
+            return CacheStats(len(self._entries), self._capacity, self._hits, self._misses)
