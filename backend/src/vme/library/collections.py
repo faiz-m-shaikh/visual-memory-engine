@@ -1,20 +1,25 @@
 """User-made collections."""
 
+from collections import defaultdict
 from dataclasses import dataclass
 
 from sqlalchemy import delete, func, select
 from sqlalchemy.dialects.sqlite import insert
 from sqlalchemy.exc import IntegrityError
 
-from vme.db.models import Collection, CollectionItem, Media
+from vme.db.models import Collection, CollectionItem, Frame, Media
 from vme.db.session import Database
 from vme.errors import ConflictError, NotFoundError
+
+_COVERS = 4
+
 
 @dataclass(frozen=True, slots=True)
 class CollectionSummary:
     id: int
     name: str
     item_count: int
+    cover_frame_ids: list[int]
 
 
 class CollectionStore:
@@ -29,8 +34,24 @@ class CollectionStore:
                 .group_by(Collection.id)
                 .order_by(func.lower(Collection.name))
             ).all()
+            position = func.row_number().over(
+                partition_by=CollectionItem.collection_id,
+                order_by=(CollectionItem.added_at.desc(), CollectionItem.media_id.desc()),
+            )
+            newest = select(
+                CollectionItem.collection_id, CollectionItem.media_id, position.label("position")
+            ).subquery()
+            covers: dict[int, list[int]] = defaultdict(list)
+            for collection_id, frame_id in session.execute(
+                select(newest.c.collection_id, func.min(Frame.id))
+                .join(Frame, Frame.media_id == newest.c.media_id)
+                .where(newest.c.position <= _COVERS)
+                .group_by(newest.c.collection_id, newest.c.media_id)
+                .order_by(newest.c.position)
+            ):
+                covers[collection_id].append(frame_id)
         return [
-            CollectionSummary(collection.id, collection.name, count)
+            CollectionSummary(collection.id, collection.name, count, covers[collection.id])
             for collection, count in collections
         ]
 
