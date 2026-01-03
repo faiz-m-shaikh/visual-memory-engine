@@ -33,12 +33,16 @@ from vme.search.query import recognize_objects
 from vme.vision.types import Vectors, VisionBackend
 from vme.vision.vocabulary import CATEGORY_OF, ITEM_LABELS, OTHER_CATEGORY
 
-# Cosine similarity between two looks at a thing.
+# Cosine similarity between two looks at a thing, chosen on half of the objects in the
+# rendered benchmark. On the other half it links 85% of repeated sightings, and 96% of the
+# links are right. CLIP's embeddings, used before, linked 59%.
 _SAME_LOOK = 0.82
-_SAME_THING = 0.84
+# Recordings are compared look by look and averaged. Many looks give chance many tries, and
+# a mistake stays in the memory, so more is asked for than while a camera is running.
+_SAME_THING = 0.86
 # Without a name to go by, only a near-perfect match will do.
 _UNMISTAKABLE = 0.9
-_VIEWS_PER_THING = 12
+_VIEWS_PER_THING = 24
 _PLAUSIBLE_NAMES = 3
 # This remembers belongings. Recognizing people is deliberately left out.
 _NEVER_REMEMBERED = frozenset(["person"])
