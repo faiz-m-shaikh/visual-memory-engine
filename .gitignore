@@ -8,6 +8,20 @@ __pycache__/
 .ruff_cache/
 .coverage
 
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
+
+# Local data, model weights, benchmark datasets
+/data/
+backend/**/*.onnx
+*.safetensors
+*.faiss
+backend/benchmarks/datasets/
+backend/benchmarks/reports/
+
 # Environment and editors
 .env
 .env.local
