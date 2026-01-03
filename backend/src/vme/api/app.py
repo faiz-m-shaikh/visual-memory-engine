@@ -11,7 +11,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
 
 import vme
-from vme.api.routes import media, search
+from vme.api.routes import collections, indexing, media, memory, objects, search, system
 from vme.api.security import LocalOnlyMiddleware
 from vme.config import Settings
 from vme.errors import (
@@ -56,7 +56,7 @@ def create_app(settings: Settings, vision: VisionBackend | None = None) -> FastA
         allowed_origins=settings.dev_origins,
     )
     app.add_exception_handler(VMEError, _handle_domain_error)
-    for module in (media, search):
+    for module in (media, search, objects, memory, collections, indexing, system):
         app.include_router(module.router)
     if settings.frontend_dist and (settings.frontend_dist / "index.html").is_file():
         _serve_frontend(app, settings.frontend_dist)
