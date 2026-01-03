@@ -7,6 +7,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 import pytest
+from fastapi.testclient import TestClient
 from sqlalchemy import select
 
 from fakes import MARKERS
@@ -295,7 +296,19 @@ def test_live_boxes_follow_and_recall(services: Services, photos: Path, import_f
     assert seen.box[0] == pytest.approx((40 + 54) / 320, abs=0.04)
 
 
+def test_api(client: TestClient, tmp_path: Path):
+    assert client.get("/api/things").json() == []
+    assert client.get("/api/find", params={"q": "where are my keys?"}).json()["things"] == []
+    assert client.get("/api/things/99").status_code == 404
+    assert client.delete("/api/things/99").status_code == 404
+    assert client.get("/api/sightings/99/evidence").status_code == 404
+    assert client.post("/api/live/test-tab-1", content=b"not a picture").status_code == 422
+    assert client.post("/api/live/test-tab-1", content=picture()).json() == []
+    assert client.delete("/api/live/test-tab-1").status_code == 204
 
+    path = write_image(tmp_path / "shot.jpg", BLUE, marker="dog")
+    sent = client.post("/api/media", params={"filename": "shot.jpg"}, content=path.read_bytes())
+    assert client.get(f"/api/media/{sent.json()['media_id']}").json()["remembered"]
 
 
 V1_DETECTIONS = "CREATE TABLE detections (id INTEGER PRIMARY KEY, label TEXT)"

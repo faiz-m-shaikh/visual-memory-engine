@@ -2,8 +2,10 @@ from collections.abc import Callable, Iterator
 from pathlib import Path
 
 import pytest
+from fastapi.testclient import TestClient
 
 from fakes import FakeVision
+from vme.api.app import create_app
 from vme.config import Settings
 from vme.services import Services
 
@@ -42,3 +44,9 @@ def import_folder(services: Services) -> Callable[[Path], None]:
         services.worker.run_until_idle()
 
     return run
+
+
+@pytest.fixture
+def client(settings: Settings, vision: FakeVision) -> Iterator[TestClient]:
+    with TestClient(create_app(settings, vision), base_url="http://localhost:8765") as test_client:
+        yield test_client
