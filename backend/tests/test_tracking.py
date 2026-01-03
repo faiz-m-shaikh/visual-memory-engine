@@ -5,9 +5,12 @@ from pathlib import Path
 import cv2
 import numpy as np
 import pytest
+from sqlalchemy import select
 
 from fakes import MARKERS
 from media_factory import textured
+from vme.db.models import Detection, IndexJob, Item, JobStatus
+from vme.indexing.items import box_at
 from vme.indexing.tracking import Sighting, Tracker, follow_objects
 from vme.media.motion import Motion
 from vme.vision.naming import Namer
@@ -40,6 +43,25 @@ def track(frames: list[tuple[int, list[DetectedObject]]]):
 
 
 BOX = (0.4, 0.4, 0.6, 0.6)
+
+
+def test_moving_object_becomes_one_item_that_follows_it(services, photos, import_folder):
+    write_moving_cup(photos / "desk.mp4")
+    import_folder(photos)
+    with services.database.read() as session:
+        (item,) = session.scalars(select(Item)).all()
+        job = session.scalars(select(IndexJob)).one()
+        detections = session.scalars(select(Detection)).all()
+    assert item.label == "cup"
+    assert job.status is JobStatus.INDEXED
+    assert len(detections) > 5
+    assert {d.item_id for d in detections} == {item.id}
+    assert sum(d.featured for d in detections) == 1
+    for moment in (450, 1450, 2350):  # Between analyzed frames.
+        box = box_at(item, moment)
+        assert box is not None
+        assert box[0] == pytest.approx((20 + moment / 100 * 6) / 320, abs=0.04)
+    assert [c.occurrences for c in services.objects.categories()] == [1]
 
 
 def test_name_is_agreed_over_all_sightings():
