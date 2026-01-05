@@ -1,0 +1,55 @@
+import { Link, type RouteObject } from "react-router";
+import { isWeb } from "@/api/client";
+import { Shell } from "@/components/Shell";
+import { EmptyState, Page } from "@/components/Page";
+import { Placeholder } from "@/components/Placeholder";
+
+function Broken() {
+  return (
+    <EmptyState
+      title="Something broke"
+      action={
+        <a href="." className="underline underline-offset-4">
+          Reload
+        </a>
+      }
+    >
+      Sorry about that. Your videos are still here.
+    </EmptyState>
+  );
+}
+
+/** Screens that need the Python server. */
+const SERVER_ROUTES: RouteObject[] = [
+  { path: "media", element: <Placeholder title="Media" /> },
+  { path: "media/duplicates", element: <Placeholder title="Duplicates" /> },
+  { path: "search", element: <Placeholder title="Search" /> },
+  { path: "objects", element: <Placeholder title="Objects" /> },
+  { path: "objects/:label", element: <Placeholder title="Objects" /> },
+  { path: "collections", element: <Placeholder title="Collections" /> },
+  { path: "collections/:id", element: <Placeholder title="Collections" /> },
+  { path: "activity", element: <Placeholder title="Activity" /> },
+  { path: "settings", element: <Placeholder title="Settings" /> },
+];
+
+export const routes: RouteObject[] = [
+  {
+    element: <Shell />,
+    errorElement: <Broken />,
+    children: [
+      ...(isWeb ? [] : SERVER_ROUTES),
+      {
+        path: "*",
+        element: (
+          <Page title="Not found">
+            <EmptyState title="There's nothing at this address">
+              <Link to="/" className="underline underline-offset-2">
+                Go to the start
+              </Link>
+            </EmptyState>
+          </Page>
+        ),
+      },
+    ],
+  },
+];
