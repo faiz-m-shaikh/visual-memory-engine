@@ -5,6 +5,8 @@ import { queuedCount, useActivity, useLibrarySync } from "@/api/queries";
 import { ModelNotice } from "@/components/ModelNotice";
 import { ToastProvider } from "@/components/Toast";
 import { isWeb } from "@/api/client";
+import { Viewer } from "@/features/media/Viewer";
+import { ViewerProvider } from "@/features/media/ViewerProvider";
 import { formatCount } from "@/lib/format";
 
 const SECTIONS = [
@@ -25,7 +27,9 @@ const LIBRARY = [
 export function Shell() {
   return (
     <ToastProvider>
-      <Layout />
+      <ViewerProvider>
+        <Layout />
+      </ViewerProvider>
     </ToastProvider>
   );
 }
@@ -44,6 +48,7 @@ function Layout() {
           <Outlet />
         </div>
       </main>
+      {!isWeb && <Viewer />}
     </div>
   );
 }
