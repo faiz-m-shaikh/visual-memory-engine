@@ -4,6 +4,7 @@ import { Shell } from "@/components/Shell";
 import { EmptyState, Page } from "@/components/Page";
 import { Placeholder } from "@/components/Placeholder";
 import { LibraryPage } from "@/features/library/LibraryPage";
+import { SearchPage } from "@/features/search/SearchPage";
 
 function Broken() {
   return (
@@ -24,7 +25,7 @@ function Broken() {
 const SERVER_ROUTES: RouteObject[] = [
   { path: "media", element: <LibraryPage /> },
   { path: "media/duplicates", element: <Placeholder title="Duplicates" /> },
-  { path: "search", element: <Placeholder title="Search" /> },
+  { path: "search", element: <SearchPage /> },
   { path: "objects", element: <Placeholder title="Objects" /> },
   { path: "objects/:label", element: <Placeholder title="Objects" /> },
   { path: "collections", element: <Placeholder title="Collections" /> },

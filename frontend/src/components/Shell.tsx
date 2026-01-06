@@ -8,6 +8,7 @@ import { isWeb } from "@/api/client";
 import { ImportProvider, useImport } from "@/features/import/ImportProvider";
 import { Viewer } from "@/features/media/Viewer";
 import { ViewerProvider } from "@/features/media/ViewerProvider";
+import { ImageQueryProvider } from "@/features/search/ImageQueryProvider";
 import { formatCount } from "@/lib/format";
 
 const SECTIONS = [
@@ -28,11 +29,13 @@ const LIBRARY = [
 export function Shell() {
   return (
     <ToastProvider>
-      <ImportProvider>
-        <ViewerProvider>
-          <Layout />
-        </ViewerProvider>
-      </ImportProvider>
+      <ImageQueryProvider>
+        <ImportProvider>
+          <ViewerProvider>
+            <Layout />
+          </ViewerProvider>
+        </ImportProvider>
+      </ImageQueryProvider>
     </ToastProvider>
   );
 }
