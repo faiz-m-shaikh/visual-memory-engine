@@ -5,6 +5,7 @@ import { queuedCount, useActivity, useLibrarySync } from "@/api/queries";
 import { ModelNotice } from "@/components/ModelNotice";
 import { ToastProvider } from "@/components/Toast";
 import { isWeb } from "@/api/client";
+import { DropTarget } from "@/features/import/DropTarget";
 import { ImportProvider, useImport } from "@/features/import/ImportProvider";
 import { Viewer } from "@/features/media/Viewer";
 import { ViewerProvider } from "@/features/media/ViewerProvider";
@@ -55,6 +56,7 @@ function Layout() {
         </div>
       </main>
       {!isWeb && <Viewer />}
+      <DropTarget />
     </div>
   );
 }
