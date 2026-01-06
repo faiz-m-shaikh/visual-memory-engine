@@ -3,6 +3,7 @@ import { isWeb } from "@/api/client";
 import { Shell } from "@/components/Shell";
 import { EmptyState, Page } from "@/components/Page";
 import { Placeholder } from "@/components/Placeholder";
+import { LibraryPage } from "@/features/library/LibraryPage";
 
 function Broken() {
   return (
@@ -21,7 +22,7 @@ function Broken() {
 
 /** Screens that need the Python server. */
 const SERVER_ROUTES: RouteObject[] = [
-  { path: "media", element: <Placeholder title="Media" /> },
+  { path: "media", element: <LibraryPage /> },
   { path: "media/duplicates", element: <Placeholder title="Duplicates" /> },
   { path: "search", element: <Placeholder title="Search" /> },
   { path: "objects", element: <Placeholder title="Objects" /> },
@@ -37,6 +38,7 @@ export const routes: RouteObject[] = [
     element: <Shell />,
     errorElement: <Broken />,
     children: [
+      { index: true, element: <LibraryPage /> },
       ...(isWeb ? [] : SERVER_ROUTES),
       {
         path: "*",

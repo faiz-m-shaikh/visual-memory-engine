@@ -5,6 +5,7 @@ import { queuedCount, useActivity, useLibrarySync } from "@/api/queries";
 import { ModelNotice } from "@/components/ModelNotice";
 import { ToastProvider } from "@/components/Toast";
 import { isWeb } from "@/api/client";
+import { ImportProvider, useImport } from "@/features/import/ImportProvider";
 import { Viewer } from "@/features/media/Viewer";
 import { ViewerProvider } from "@/features/media/ViewerProvider";
 import { formatCount } from "@/lib/format";
@@ -27,9 +28,11 @@ const LIBRARY = [
 export function Shell() {
   return (
     <ToastProvider>
-      <ViewerProvider>
-        <Layout />
-      </ViewerProvider>
+      <ImportProvider>
+        <ViewerProvider>
+          <Layout />
+        </ViewerProvider>
+      </ImportProvider>
     </ToastProvider>
   );
 }
@@ -124,6 +127,7 @@ function TopBar() {
 
 /** A thin line across the window while something is being copied or analyzed. */
 function Progress() {
+  const { progress } = useImport();
   const { data, isError } = useActivity();
   if (isError) {
     return (
@@ -133,10 +137,12 @@ function Progress() {
     );
   }
   const queued = data ? queuedCount(data) : 0;
-  if (!queued) return null;
+  if (!progress && !queued) return null;
   const total = data ? queued + data.counts.indexed + data.counts.failed : 0;
-  const value = (total - queued) / total;
-  const label = data?.paused
+  const value = progress ? progress.finished / progress.total : (total - queued) / total;
+  const label = progress
+    ? `Copying ${formatCount(progress.finished)} of ${formatCount(progress.total)}`
+    : data?.paused
       ? `Paused, ${formatCount(queued)} left`
       : data?.models_ready
         ? `Looking through ${queued === 1 ? "your recording" : `${formatCount(queued)} recordings`}`
