@@ -3,6 +3,7 @@ import { isWeb } from "@/api/client";
 import { Shell } from "@/components/Shell";
 import { EmptyState, Page } from "@/components/Page";
 import { Placeholder } from "@/components/Placeholder";
+import { ActivityPage } from "@/features/activity/ActivityPage";
 import { CollectionPage } from "@/features/collections/CollectionPage";
 import { CollectionsPage } from "@/features/collections/CollectionsPage";
 import { DuplicatesPage } from "@/features/library/DuplicatesPage";
@@ -35,7 +36,7 @@ const SERVER_ROUTES: RouteObject[] = [
   { path: "objects/:label", element: <ObjectPage /> },
   { path: "collections", element: <CollectionsPage /> },
   { path: "collections/:id", element: <CollectionPage /> },
-  { path: "activity", element: <Placeholder title="Activity" /> },
+  { path: "activity", element: <ActivityPage /> },
   { path: "settings", element: <Placeholder title="Settings" /> },
 ];
 
