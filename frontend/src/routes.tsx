@@ -5,6 +5,7 @@ import { EmptyState, Page } from "@/components/Page";
 import { Placeholder } from "@/components/Placeholder";
 import { CollectionPage } from "@/features/collections/CollectionPage";
 import { CollectionsPage } from "@/features/collections/CollectionsPage";
+import { DuplicatesPage } from "@/features/library/DuplicatesPage";
 import { LibraryPage } from "@/features/library/LibraryPage";
 import { ObjectPage } from "@/features/objects/ObjectPage";
 import { ObjectsPage } from "@/features/objects/ObjectsPage";
@@ -28,7 +29,7 @@ function Broken() {
 /** Screens that need the Python server. */
 const SERVER_ROUTES: RouteObject[] = [
   { path: "media", element: <LibraryPage /> },
-  { path: "media/duplicates", element: <Placeholder title="Duplicates" /> },
+  { path: "media/duplicates", element: <DuplicatesPage /> },
   { path: "search", element: <SearchPage /> },
   { path: "objects", element: <ObjectsPage /> },
   { path: "objects/:label", element: <ObjectPage /> },
