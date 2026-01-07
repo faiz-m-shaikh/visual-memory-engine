@@ -6,6 +6,8 @@ import { Placeholder } from "@/components/Placeholder";
 import { CollectionPage } from "@/features/collections/CollectionPage";
 import { CollectionsPage } from "@/features/collections/CollectionsPage";
 import { LibraryPage } from "@/features/library/LibraryPage";
+import { ObjectPage } from "@/features/objects/ObjectPage";
+import { ObjectsPage } from "@/features/objects/ObjectsPage";
 import { SearchPage } from "@/features/search/SearchPage";
 
 function Broken() {
@@ -28,8 +30,8 @@ const SERVER_ROUTES: RouteObject[] = [
   { path: "media", element: <LibraryPage /> },
   { path: "media/duplicates", element: <Placeholder title="Duplicates" /> },
   { path: "search", element: <SearchPage /> },
-  { path: "objects", element: <Placeholder title="Objects" /> },
-  { path: "objects/:label", element: <Placeholder title="Objects" /> },
+  { path: "objects", element: <ObjectsPage /> },
+  { path: "objects/:label", element: <ObjectPage /> },
   { path: "collections", element: <CollectionsPage /> },
   { path: "collections/:id", element: <CollectionPage /> },
   { path: "activity", element: <Placeholder title="Activity" /> },
