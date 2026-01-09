@@ -2,7 +2,6 @@ import { Link, type RouteObject } from "react-router";
 import { isWeb } from "@/api/client";
 import { Shell } from "@/components/Shell";
 import { EmptyState, Page } from "@/components/Page";
-import { Placeholder } from "@/components/Placeholder";
 import { ActivityPage } from "@/features/activity/ActivityPage";
 import { CollectionPage } from "@/features/collections/CollectionPage";
 import { CollectionsPage } from "@/features/collections/CollectionsPage";
@@ -11,6 +10,7 @@ import { LibraryPage } from "@/features/library/LibraryPage";
 import { ObjectPage } from "@/features/objects/ObjectPage";
 import { ObjectsPage } from "@/features/objects/ObjectsPage";
 import { SearchPage } from "@/features/search/SearchPage";
+import { SettingsPage } from "@/features/settings/SettingsPage";
 
 function Broken() {
   return (
@@ -37,7 +37,7 @@ const SERVER_ROUTES: RouteObject[] = [
   { path: "collections", element: <CollectionsPage /> },
   { path: "collections/:id", element: <CollectionPage /> },
   { path: "activity", element: <ActivityPage /> },
-  { path: "settings", element: <Placeholder title="Settings" /> },
+  { path: "settings", element: <SettingsPage /> },
 ];
 
 export const routes: RouteObject[] = [
