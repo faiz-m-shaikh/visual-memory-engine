@@ -5,6 +5,7 @@ import { EmptyState, Page } from "@/components/Page";
 import { ActivityPage } from "@/features/activity/ActivityPage";
 import { CollectionPage } from "@/features/collections/CollectionPage";
 import { CollectionsPage } from "@/features/collections/CollectionsPage";
+import { ScanPage } from "@/features/scan/ScanPage";
 import { DuplicatesPage } from "@/features/library/DuplicatesPage";
 import { LibraryPage } from "@/features/library/LibraryPage";
 import { ObjectPage } from "@/features/objects/ObjectPage";
@@ -45,7 +46,7 @@ export const routes: RouteObject[] = [
     element: <Shell />,
     errorElement: <Broken />,
     children: [
-      { index: true, element: <LibraryPage /> },
+      { index: true, element: <ScanPage /> },
       ...(isWeb ? [] : SERVER_ROUTES),
       {
         path: "*",
