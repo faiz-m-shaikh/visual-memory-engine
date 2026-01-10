@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test, vi } from "vitest";
 import type { Sighting, Thing, TrackedItem } from "@/api/types";
@@ -106,6 +106,25 @@ test("searching jumps to where a thing was last seen", async () => {
   expect(await screen.findByText("Desk, later at 3.00 s, 1 more video")).toBeInTheDocument();
   await userEvent.keyboard("{Enter}");
   expect(router.state.location.search).toBe("?v=1&thing=7&t=3000");
+});
+
+test("the library lists videos and objects, and asks before deleting", async () => {
+  const requests = setUp({
+    "POST /api/media/delete": () => ({ count: 1 }),
+    "DELETE /api/things/7": () => null,
+  });
+  renderApp("/library");
+  await userEvent.click(await screen.findByRole("button", { name: "Delete Hallway" }));
+  expect(requests.some((r) => r.key === "POST /api/media/delete")).toBe(false);
+  await userEvent.click(screen.getByRole("button", { name: "Delete" }));
+  await waitFor(() =>
+    expect(requests.find((r) => r.key === "POST /api/media/delete")?.body).toEqual({
+      media_ids: [2],
+    }),
+  );
+  await userEvent.click(await screen.findByRole("button", { name: "Delete camera" }));
+  await userEvent.click(await screen.findByRole("button", { name: "Delete" }));
+  await waitFor(() => expect(requests.some((r) => r.key === "DELETE /api/things/7")).toBe(true));
 });
 
 test("an empty library offers a way to start", async () => {
