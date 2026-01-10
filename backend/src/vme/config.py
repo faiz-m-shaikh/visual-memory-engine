@@ -90,7 +90,9 @@ class DetectionPreferences(BaseModel):
 
 class IndexPreferences(BaseModel):
     mode: Literal["auto", "exact", "hnsw"] = "auto"
-    hnsw_min_vectors: int = Field(20_000, ge=0)
+    # Exact search is a few milliseconds up to here, a small part of a whole request,
+    # so an approximate index is not worth its build time and lost recall any sooner.
+    hnsw_min_vectors: int = Field(100_000, ge=0)
     hnsw_m: int = Field(32, ge=4, le=64)
     hnsw_ef_construction: int = Field(200, ge=16, le=800)
     hnsw_ef_search: int = Field(128, ge=8, le=2048)
@@ -98,10 +100,13 @@ class IndexPreferences(BaseModel):
 
 class RankingWeights(BaseModel):
     """Relative weights; ranking normalizes over the signals a query activates.
+
+    Defaults come from the caption and object retrieval evaluation in
+    `benchmarks/evaluate_ranking.py`.
     """
 
-    semantic: float = Field(0.5, ge=0, le=1)
-    region: float = Field(0.3, ge=0, le=1)
+    semantic: float = Field(0.4, ge=0, le=1)
+    region: float = Field(0.4, ge=0, le=1)
     objects: float = Field(0.2, ge=0, le=1)
 
     @model_validator(mode="after")
