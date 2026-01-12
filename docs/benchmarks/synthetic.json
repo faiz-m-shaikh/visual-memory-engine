@@ -1,0 +1,82 @@
+{
+ "pictures": 20,
+ "detection": {
+  "OWLv2 + CLIP, 960 px": {
+   "recall": 0.939,
+   "precision": 0.922,
+   "named": 0.856,
+   "overlap": 0.932,
+   "objects": 163
+  },
+  "OWLv2 + CLIP, 640 px (live)": {
+   "recall": 0.859,
+   "precision": 0.859,
+   "named": 0.893,
+   "overlap": 0.839,
+   "objects": 163
+  },
+  "OWLv2 + CLIP, 640 px, 8-bit (website)": {
+   "recall": 0.865,
+   "precision": 0.86,
+   "named": 0.894,
+   "overlap": 0.842,
+   "objects": 163
+  },
+  "YOLOX-S": {
+   "recall": 0.239,
+   "precision": 0.83,
+   "named": 0.795,
+   "overlap": 0.946,
+   "objects": 163
+  }
+ },
+ "naming": {
+  "OWLv2 alone": {
+   "first": 0.804,
+   "top3": 0.895
+  },
+  "CLIP alone": {
+   "first": 0.706,
+   "top3": 0.856
+  },
+  "Both": {
+   "first": 0.856,
+   "top3": 0.922
+  }
+ },
+ "recognition": {
+  "objects": 15,
+  "pairs": {
+   "same": 518,
+   "different": 6597
+  },
+  "signals": {
+   "Detector": {
+    "auc": 0.9936,
+    "same_linked": 0.853,
+    "links_right": 0.959
+   },
+   "CLIP": {
+    "auc": 0.9867,
+    "same_linked": 0.593,
+    "links_right": 1.0
+   }
+  },
+  "threshold": 0.82
+ },
+ "tracking": {
+  "overlap": {
+   "Keep the last box": 0.793,
+   "Straight line between looks": 0.939,
+   "Optical flow": 0.934
+  },
+  "good": {
+   "Keep the last box": 0.672,
+   "Straight line between looks": 0.974,
+   "Optical flow": 0.974
+  },
+  "things_followed": 0.943,
+  "things": 35,
+  "listed_twice": 0
+ }
+}
