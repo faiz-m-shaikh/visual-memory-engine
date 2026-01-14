@@ -5,7 +5,7 @@ import { useNavigate } from "react-router";
 import { api } from "@/api/client";
 import type { Thing } from "@/api/types";
 import { SightingCrop } from "@/components/SightingCrop";
-import { formatSeconds, labelName, percent, plural, titleOf } from "@/lib/format";
+import { countRecordings, formatSeconds, labelName, percent, titleOf } from "@/lib/format";
 import { useDebounced } from "@/lib/hooks";
 import { sightingUrl } from "./selection";
 
@@ -122,6 +122,6 @@ function lastSeen({ sightings }: Thing): string {
   if (!last) return "";
   const where = titleOf(last.filename);
   const when = last.media_kind === "video" ? ` at ${formatSeconds(last.cover_ms)}` : "";
-  const more = sightings.length > 1 ? `, ${plural(sightings.length - 1, "more video")}` : "";
+  const more = sightings.length > 1 ? `, ${countRecordings(sightings.slice(1), "more ")}` : "";
   return `${where}${when}${more}`;
 }

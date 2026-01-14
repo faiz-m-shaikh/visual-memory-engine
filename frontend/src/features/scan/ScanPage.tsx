@@ -124,7 +124,7 @@ function Readout({ media, items, now }: { media: MediaSummary; items: TrackedIte
   const figures = [
     ["In this frame", String(inFrame)],
     ["Objects tracked", String(items.length)],
-    ["Seen in other videos", String(items.filter((item) => item.seen_elsewhere > 0).length)],
+    ["Seen elsewhere", String(items.filter((item) => item.seen_elsewhere > 0).length)],
     ["Average confidence", confidence.toFixed(2)],
   ];
   return (

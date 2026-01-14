@@ -10,6 +10,18 @@ export function plural(value: number, singular: string, many = `${singular}s`): 
   return `${formatCount(value)} ${value === 1 ? singular : many}`;
 }
 
+/** "2 videos", or "1 video and 1 photo" when a photo is among them. */
+export function countRecordings(found: { media_kind: "image" | "video" }[], more = ""): string {
+  const photos = found.filter((one) => one.media_kind === "image").length;
+  return [
+    [found.length - photos, "video"] as const,
+    [photos, "photo"] as const,
+  ]
+    .filter(([count]) => count > 0)
+    .map(([count, kind]) => plural(count, `${more}${kind}`))
+    .join(" and ");
+}
+
 export function formatBytes(bytes: number): string {
   const units = ["B", "KB", "MB", "GB", "TB"];
   let value = bytes;

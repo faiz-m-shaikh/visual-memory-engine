@@ -9,7 +9,7 @@ import { ProgressBar } from "@/components/ProgressBar";
 import { SightingCrop } from "@/components/SightingCrop";
 import { useErrorToast } from "@/components/Toast";
 import { useColors } from "@/lib/colors";
-import { formatSeconds, labelName, percent, plural, titleOf } from "@/lib/format";
+import { countRecordings, formatSeconds, labelName, percent, plural, titleOf } from "@/lib/format";
 import { boxAt } from "@/lib/tracks";
 import { sightingUrl } from "./selection";
 
@@ -124,9 +124,9 @@ function Row({ media, item, thing, now, open, onChoose, onPoint }: RowProps) {
       >
         <span className="size-3 shrink-0 rounded-[3px]" style={{ background: fill }} />
         <span className="truncate font-medium">{labelName(item.name)}</span>
-        {item.seen_elsewhere > 0 && (
+        {thing && item.seen_elsewhere > 0 && (
           <span className="shrink-0 text-sm text-ink-faint">
-            in {plural(item.seen_elsewhere + 1, "video")}
+            in {countRecordings(thing.sightings)}
           </span>
         )}
         <span className="ml-auto text-sm text-ink-soft tabular-nums">
@@ -154,6 +154,8 @@ function Details({ media, item, thing, now }: DetailsProps) {
   const box = boxAt(item.segments, media.kind === "image" ? item.first_ms : now) ?? item.cover_box;
   const [width, height] = [(box.x2 - box.x1) * media.width, (box.y2 - box.y1) * media.height];
   const elsewhere = thing.sightings.filter((sighting) => sighting.id !== item.id);
+  // The one being watched goes first, so that both sides of a match are on screen.
+  const here = thing.sightings.filter((sighting) => sighting.id === item.id);
   return (
     <div className="pb-6 pl-6">
       <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 text-sm">
@@ -170,7 +172,7 @@ function Details({ media, item, thing, now }: DetailsProps) {
         <>
           <h3 className="mt-5 mb-2.5 text-sm text-ink-soft">Recognized in</h3>
           <ul className="grid grid-cols-3 gap-3">
-            {elsewhere.map((sighting) => (
+            {[...here, ...elsewhere].map((sighting) => (
               <li key={sighting.id} className="text-xs">
                 <Link to={sightingUrl(thing.id, sighting)} className="block hover:opacity-80">
                   <SightingCrop sighting={sighting} />
@@ -184,7 +186,9 @@ function Details({ media, item, thing, now }: DetailsProps) {
                     )}
                   </span>
                   <span className="block text-ink-soft tabular-nums">
-                    Similarity {data?.likeness[sighting.id]?.toFixed(3) ?? "…"}
+                    {sighting.id === item.id
+                      ? "This one"
+                      : `Similarity ${data?.likeness[sighting.id]?.toFixed(3) ?? "…"}`}
                   </span>
                 </Link>
               </li>
