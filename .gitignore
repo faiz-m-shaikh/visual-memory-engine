@@ -28,3 +28,13 @@ backend/benchmarks/reports/
 .DS_Store
 .idea/
 .vscode/
+
+dist-web/
+
+# Pictures of an earlier version, with photos that need attribution
+docs/screenshots/CREDITS.md
+docs/screenshots/activity.png
+docs/screenshots/objects.png
+docs/screenshots/search.png
+docs/screenshots/video.png
+docs/screenshots/viewer.png
