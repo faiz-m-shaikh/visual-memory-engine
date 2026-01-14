@@ -94,6 +94,8 @@ export function Player(props: PlayerProps) {
             <video
               ref={video}
               src={originalUrl(media.id)}
+              // The first frame stands in while the video loads, instead of an empty box.
+              poster={media.cover_frame_id === null ? undefined : frameImageUrl(media.cover_frame_id)}
               muted
               loop
               playsInline
