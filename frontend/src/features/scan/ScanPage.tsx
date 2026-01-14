@@ -38,7 +38,7 @@ export function ScanPage() {
       <div className="mx-auto max-w-[96rem] px-6 pt-3 pb-16 max-sm:px-4">
         <header className="flex flex-wrap items-center justify-between gap-x-10 gap-y-5">
           <h1 className="headline text-2xl sm:text-3xl">
-            Point it at a video and see what it recognizes.
+            Upload a video and see what it recognizes.
           </h1>
           <Finder />
         </header>
