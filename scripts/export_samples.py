@@ -32,7 +32,6 @@ SAMPLES = Path(__file__).parents[1] / "frontend" / "public" / "assets" / "sample
 # In order of time, and how long before the visit to the website each was made.
 FILMS = [
     ("Workshop.mp4", 9 * 24 * 60),
-    ("Kitchen.mp4", 7 * 24 * 60),
     ("Living room.mp4", 5 * 24 * 60),
     ("Desk.mp4", 3 * 24 * 60),
     ("Hallway.jpg", 26 * 60),
@@ -40,7 +39,7 @@ FILMS = [
 ]
 VIEWS = 8
 FRAME_WIDTH = 960
-# The labels I put on the examples by hand, so that four wine bottles can be told apart. None
+# The labels I put on the examples by hand, so that similar things can be told apart. None
 # is for pieces of things, and several names are for several things with one label, in the
 # order they were found. The interface shows what the detector said next to these, and the
 # numbers in docs/benchmarks/synthetic.json do not depend on them.
@@ -55,19 +54,6 @@ NAMES: dict[tuple[str, str], str | tuple[str | None, ...] | None] = {
     ("Workshop.mp4", "pen holder"): None,
     ("Workshop.mp4", "paint set"): None,
     ("Workshop.mp4", "ladle"): None,
-    ("Kitchen.mp4", "fruit bowl"): "wooden bowl",
-    ("Kitchen.mp4", "bread"): "croissant",
-    ("Kitchen.mp4", "pot"): "copper pot",
-    ("Kitchen.mp4", "kettle"): "vintage kettle",
-    ("Kitchen.mp4", "cabinet"): "kitchen sideboard",
-    ("Kitchen.mp4", "wine bottle"): (
-        "white wine bottle",
-        "red wine bottle",
-        "black label wine bottle",
-        "sparkling wine bottle",
-    ),
-    ("Kitchen.mp4", "oven"): None,
-    ("Kitchen.mp4", "drawer"): None,
     ("Living room.mp4", "clock"): "mantel clock",
     ("Living room.mp4", "desk"): "slatted sideboard",
     ("Living room.mp4", "statue"): "marble bust",

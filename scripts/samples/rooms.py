@@ -120,25 +120,6 @@ ROOMS = {
     ),
 }
 
-ROOMS["kitchen"] = Room(
-    surface=Thing("WoodenTable_03", 0, 0, names=("dresser", "cabinet", "side table")),
-    things=(
-        Thing("brass_pot_01", -0.42, 0.08, 10, 0.9, names=("pot",)),
-        Thing("wine_bottles_01", 0.42, 0.13, 0, 0.9, names=("wine bottle", "bottle")),
-        Thing("wooden_bowl_01", 0.12, -0.02, 20, 0.62, names=("bowl",)),
-        Thing("croissant", -0.16, -0.12, 25, names=("bread",)),
-        Thing("lemon", -0.02, -0.16, 40, names=("lemon",)),
-        Thing("food_avocado_01", 0.34, -0.14, 60, names=("avocado",)),
-        Thing("vintage_electric_kettle", -0.12, 0.09, -35, 0.85, names=("kettle", "teapot")),
-    ),
-    wall="grey_plaster_03",
-    floor="herringbone_parquet",
-    start=(-0.46, -0.98, 0.36),
-    end=(0.42, -0.92, 0.32),
-    look_start=(-0.32, 0, 0.09),
-    look_end=(0.3, 0, 0.1),
-    seconds=4,
-)
 ROOMS["workshop"] = Room(
     surface=Thing("painted_wooden_table", 0, 0, names=("desk", "dining table", "bench")),
     things=(

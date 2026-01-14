@@ -179,7 +179,7 @@ To rerun the object benchmark you'll need Blender 4.5 and ffmpeg:
 ```bash
 python3 scripts/samples/fetch_assets.py assets                    # CC0 models, about 300 MB
 blender -b -P scripts/samples/film.py -- assets rendered benchmark desk-1 desk-2 living-room \
-  hallway kitchen workshop                                        # about 1.5 hours on an M1
+  hallway workshop                                        # about 1.5 hours on an M1
 scripts/samples/develop.sh rendered
 backend/.venv/bin/python scripts/samples/evaluate.py rendered
 ```

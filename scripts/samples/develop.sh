@@ -16,6 +16,5 @@ develop() {
 develop desk-1 "Desk"
 develop desk-2 "Desk, later"
 develop living-room "Living room"
-develop kitchen "Kitchen"
 develop workshop "Workshop"
 ffmpeg -y -loglevel error -i "$rendered/hallway/0000.png" -vf "$look" -q:v 2 "$output/Hallway.jpg"

@@ -54,11 +54,10 @@ FILMS = {
     "desk-1": "Desk",
     "desk-2": "Desk, later",
     "living-room": "Living room",
-    "kitchen": "Kitchen",
     "workshop": "Workshop",
 }
 # Models of several separate things, which have no fixed identity to follow.
-SETS = ("binder_notebook", "brass_candleholders", "wine_bottles_01", "spray_paint_bottles")
+SETS = ("binder_notebook", "brass_candleholders", "spray_paint_bottles")
 SAME_LOOK = 0.82
 
 Picture = np.ndarray

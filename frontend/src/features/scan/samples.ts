@@ -1,7 +1,6 @@
 /** The examples, for adding them to a library on the Python server. */
 const SAMPLES = [
   "Workshop.mp4",
-  "Kitchen.mp4",
   "Living room.mp4",
   "Desk.mp4",
   "Hallway.jpg",
