@@ -7,6 +7,7 @@ import { CollectionPage } from "@/features/collections/CollectionPage";
 import { CollectionsPage } from "@/features/collections/CollectionsPage";
 import { LibraryOverview } from "@/features/overview/LibraryOverview";
 import { ScanPage } from "@/features/scan/ScanPage";
+import { InsidePage } from "@/features/inside/InsidePage";
 import { DuplicatesPage } from "@/features/library/DuplicatesPage";
 import { LibraryPage } from "@/features/library/LibraryPage";
 import { ObjectPage } from "@/features/objects/ObjectPage";
@@ -49,6 +50,7 @@ export const routes: RouteObject[] = [
     children: [
       { index: true, element: <ScanPage /> },
       { path: "library", element: <LibraryOverview /> },
+      { path: "how", element: <InsidePage /> },
       ...(isWeb ? [] : SERVER_ROUTES),
       {
         path: "*",
