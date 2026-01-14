@@ -4,7 +4,7 @@ Visual Memory Engine finds and labels every object in a video, tracks it from fr
 
 **[Try it here](https://faiz-m-shaikh.github.io/visual-memory-engine/)** or check out the [How it works](https://faiz-m-shaikh.github.io/visual-memory-engine/#/how) page, which has a demo for each step.
 
-![Detecting objects in one of the sample videos](docs/screenshots/scan.jpg)
+![Objects being detected and tracked in two of the sample videos](docs/screenshots/demo.webp)
 
 ## Why I built it
 
@@ -23,12 +23,26 @@ I didn't train the two neural networks here, since OWLv2 comes from Google and t
 
 Everything runs on your own device, so nothing gets uploaded. I also made sure it never tries to match people between videos, only objects.
 
+Clicking on an object shows where else it was recognized, and how similar it looked.
+
+![A vase that was recognized in two different videos](docs/screenshots/recognized.jpg)
+
+The library keeps everything in one place.
+
+![The library page with the sample videos and photo](docs/screenshots/library.jpg)
+
 ## How it works
 
 1. **Detection.** OWLv2 [1, 2] is an open-vocabulary detector, which means it isn't limited to a fixed list of categories. I rank its boxes by combining how likely each one is to be an object with how well it matches a word.
 2. **Classification.** Each object is compared to a list of 425 everyday words using both OWLv2 and CLIP [3, 4]. Adding their similarity scores together turned out to be more accurate than using either one alone.
 3. **Tracking.** The models run about three times per second, and Lucas-Kanade optical flow [5] with a forward-backward check [6] moves the boxes along in between.
 4. **Re-identification.** Every view of an object is turned into a 512-dimensional embedding. If two objects from different videos are similar enough and their labels make sense together, they count as the same object.
+
+The [How it works](https://faiz-m-shaikh.github.io/visual-memory-engine/#/how) page lets you play around with each of these steps.
+
+![The detection and classification demos](docs/screenshots/detection.jpg)
+
+![A grid comparing objects between videos](docs/screenshots/matching.jpg)
 
 ## Results
 

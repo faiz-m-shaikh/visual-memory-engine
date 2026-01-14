@@ -2,7 +2,7 @@ import type { Box, MediaKind, PathPoint } from "@/api/types";
 import type { Item, State, Vector } from "./types";
 
 const SAMPLES = `${import.meta.env.BASE_URL}assets/samples`;
-const DATABASE = "visual-memory-3";
+const DATABASE = "visual-memory-4";
 /** Ids from here on belong to the visitor, so the samples can grow without clashes. */
 const FIRST_OWN_ID = 100_000;
 const VIEW_LENGTH = 512;

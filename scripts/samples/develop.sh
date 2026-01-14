@@ -14,7 +14,7 @@ develop() {
     -preset slow -crf 21 -pix_fmt yuv420p -movflags +faststart "$output/$2.mp4"
 }
 develop desk-1 "Desk"
-develop desk-2 "Desk, later"
+develop desk-2 "Study table"
 develop living-room "Living room"
 develop workshop "Workshop"
-ffmpeg -y -loglevel error -i "$rendered/hallway/0000.png" -vf "$look" -q:v 2 "$output/Hallway.jpg"
+ffmpeg -y -loglevel error -i "$rendered/hallway/0000.png" -vf "$look" -q:v 2 "$output/Coffee table.jpg"

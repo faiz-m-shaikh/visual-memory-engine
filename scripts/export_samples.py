@@ -31,11 +31,11 @@ if TYPE_CHECKING:
 SAMPLES = Path(__file__).parents[1] / "frontend" / "public" / "assets" / "samples"
 # In order of time, and how long before the visit to the website each was made.
 FILMS = [
-    ("Workshop.mp4", 9 * 24 * 60),
-    ("Living room.mp4", 5 * 24 * 60),
+    ("Coffee table.jpg", 7 * 24 * 60),
+    ("Workshop.mp4", 5 * 24 * 60),
     ("Desk.mp4", 3 * 24 * 60),
-    ("Hallway.jpg", 26 * 60),
-    ("Desk, later.mp4", 3 * 60),
+    ("Living room.mp4", 26 * 60),
+    ("Study table.mp4", 3 * 60),
 ]
 VIEWS = 8
 FRAME_WIDTH = 960
@@ -78,11 +78,11 @@ NAMES: dict[tuple[str, str], str | tuple[str | None, ...] | None] = {
     ("Desk.mp4", "vase"): "white ceramic vase",
     ("Desk.mp4", "photo album"): None,
     ("Desk.mp4", "belt"): None,
-    ("Hallway.jpg", "pitcher"): "floral pitcher",
-    ("Hallway.jpg", "side table"): "oak side table",
-    ("Desk, later.mp4", "thermos"): "green thermos",
-    ("Desk, later.mp4", "desk mat"): None,
-    ("Desk, later.mp4", "tablet case"): None,
+    ("Coffee table.jpg", "pitcher"): "floral pitcher",
+    ("Coffee table.jpg", "side table"): "oak side table",
+    ("Study table.mp4", "thermos"): "green thermos",
+    ("Study table.mp4", "desk mat"): None,
+    ("Study table.mp4", "tablet case"): None,
 }
 
 

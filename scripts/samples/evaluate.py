@@ -52,7 +52,7 @@ MIN_PIXELS = 400
 INTERVAL_MS = 300
 FILMS = {
     "desk-1": "Desk",
-    "desk-2": "Desk, later",
+    "desk-2": "Study table",
     "living-room": "Living room",
     "workshop": "Workshop",
 }
@@ -476,12 +476,12 @@ def compare_visits(models: Models, folder: Path, films: list[Film]) -> dict:
         return list(listed.values())
 
     before = things_of(by_name["desk-1"])
-    after = [(*one, "Desk, later") for one in things_of(by_name["desk-2"])]
+    after = [(*one, "Study table") for one in things_of(by_name["desk-2"])]
     found = [one for one in look.found if any(one.label in truth.names for truth in truths)]
     for t, f in match(truths, [one.box for one in found], SAME_OBJECT).items():
         if truths[t].model not in SETS:
             one = (truths[t].model, found[f].label, [found[f].embedding])
-            after.append((*one, "Hallway"))
+            after.append((*one, "Coffee table"))
     return {
         "threshold": SAME_LOOK,
         "rows": [name for _, name, _ in before],

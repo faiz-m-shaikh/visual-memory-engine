@@ -1,10 +1,10 @@
 /** The examples, for adding them to a library on the Python server. */
 const SAMPLES = [
+  "Coffee table.jpg",
   "Workshop.mp4",
-  "Living room.mp4",
   "Desk.mp4",
-  "Hallway.jpg",
-  "Desk, later.mp4",
+  "Living room.mp4",
+  "Study table.mp4",
 ];
 const HOUR = 3_600_000;
 
