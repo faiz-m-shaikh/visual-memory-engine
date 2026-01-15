@@ -167,6 +167,12 @@ export function InsidePage() {
                     <Cite of={["ort"]} />, with no backend behind it.
                   </p>
                   <p>
+                    I want to be careful with people&rsquo;s data, so the videos and photos you add
+                    are processed in your browser and aren&rsquo;t sent anywhere. They stay saved in
+                    that browser until you delete them or use Reset to samples in the Library, so
+                    it&rsquo;s worth doing that on a shared computer.
+                  </p>
+                  <p>
                     The hard part was size, since the original models are about 1.2 GB. I dropped the
                     text encoders (the word list never changes, so I could compute those embeddings
                     ahead of time), then stored the weights as 8-bit integers that get converted back

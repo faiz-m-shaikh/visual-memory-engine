@@ -37,9 +37,16 @@ export function ScanPage() {
     <div className="h-full overflow-y-auto">
       <div className="mx-auto max-w-[96rem] px-6 pt-3 pb-16 max-sm:px-4">
         <header className="flex flex-wrap items-center justify-between gap-x-10 gap-y-5">
-          <h1 className="headline text-2xl sm:text-3xl">
-            Upload a video and see what it recognizes.
-          </h1>
+          <div>
+            <h1 className="headline text-2xl sm:text-3xl">
+              Upload a video and see what it recognizes.
+            </h1>
+            {isWeb && (
+              <p className="mt-1.5 text-sm text-ink-soft">
+                Your videos are processed in your browser and aren&rsquo;t sent anywhere.
+              </p>
+            )}
+          </div>
           <Finder />
         </header>
         <SourceStrip

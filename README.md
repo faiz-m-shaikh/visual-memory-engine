@@ -23,6 +23,8 @@ I didn't train the two neural networks here, since OWLv2 comes from Google and t
 
 I also made sure it never tries to match people between videos, only objects.
 
+I want to be careful with people's data, so on the website, the videos and photos you add are processed in your browser and aren't sent anywhere. They stay saved in that browser until you delete them or use **Reset to samples** in the Library, so it's worth doing that on a shared computer.
+
 Clicking on an object shows where else it was recognized, and how similar it looked.
 
 ![A vase that was recognized in two different videos](docs/screenshots/recognized.jpg)
