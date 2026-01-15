@@ -87,6 +87,6 @@ it("asks for the model download when the weights are missing", async () => {
   });
   renderApp("/media");
   expect(await screen.findByText(/36\.0 MB/)).toBeInTheDocument();
-  await userEvent.click(screen.getByRole("button", { name: "Download models" }));
+  await userEvent.click(screen.getByRole("button", { name: "Load models" }));
   expect(requests.some((r) => r.key === "POST /api/models/download")).toBe(true);
 });

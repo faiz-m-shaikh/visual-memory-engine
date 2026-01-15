@@ -1,6 +1,6 @@
 # Visual Memory Engine
 
-Visual Memory Engine finds and labels every object in a video, tracks it from frame to frame, and recognizes it again when it shows up in a different video. It also works on a live camera, and the whole thing can run right in your browser.
+Visual Memory Engine finds and labels every object in a video, tracks it from frame to frame, and recognizes it again when it shows up in a different video. It also works on a live camera, with both models running in the browser.
 
 **[Try it here](https://faiz-m-shaikh.github.io/visual-memory-engine/)** or check out the [How it works](https://faiz-m-shaikh.github.io/visual-memory-engine/#/how) page, which has a demo for each step.
 
@@ -21,7 +21,7 @@ I didn't train the two neural networks here, since OWLv2 comes from Google and t
 - **Searches for items.** Search for something like "camera" and it takes you to the exact frame, along with the label confidence, bounding box, and how similar it is to every other time it was seen.
 - **Keeps a library** of your videos and all the objects found in them.
 
-Everything runs on your own device, so nothing gets uploaded. I also made sure it never tries to match people between videos, only objects.
+I also made sure it never tries to match people between videos, only objects.
 
 Clicking on an object shows where else it was recognized, and how similar it looked.
 
@@ -66,16 +66,16 @@ The sample videos are just there so you have something to look at right away. I 
 
 ## Running it in the browser
 
-I wanted anyone to be able to try this for free without me paying for a GPU server, so the website runs both models on your own device with WebGPU. The hard part was the size, since the original models are about 1.2 GB. I dropped the text encoders, because the word list never changes and those embeddings can be computed ahead of time. Then I stored the weights as 8-bit integers that get converted back to 16-bit floats once while the page loads them.
+The website runs both models in the browser with WebGPU and ONNX Runtime, with no backend behind it. The hard part was the size, since the original models are about 1.2 GB. I dropped the text encoders, because the word list never changes and those embeddings can be computed ahead of time. Then I stored the weights as 8-bit integers that get converted back to 16-bit floats once while the page loads them.
 
-| Detector on one 640 px frame, Chrome on an M1 | Download | Time |
+| Detector on one 640 px frame, Chrome on an M1 | Size | Time |
 |---|---:|---:|
 | 4-bit quantized operators | 64 MB | 0.84 s |
 | 8-bit quantized operators | 100 MB | 2.9 s |
 | 16-bit floats | 180 MB | 0.46 s |
 | **8-bit weights, 16-bit math** (what I used) | **91 MB** | **0.46 s** |
 
-The samples work right away without loading anything, and the models (179 MB for both) only load the first time you add your own video or open the camera, and your browser remembers them after that. For the live camera, the models run in a web worker on the latest frame while a small motion estimate keeps the boxes moving in between.
+The sample videos come with their results already computed, so the models (179 MB for both) are only loaded for new videos or the live camera, and are cached after that. For the live camera, the models run in a web worker on the latest frame while a small motion estimate keeps the boxes moving in between.
 
 So far I've tested it in Chrome on a Mac, and it also works without a GPU, just a lot slower.
 

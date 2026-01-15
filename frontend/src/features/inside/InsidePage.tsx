@@ -162,9 +162,9 @@ export function InsidePage() {
               text={
                 <>
                   <p>
-                    I wanted anyone to be able to try this for free without me paying for a GPU
-                    server, so the whole thing runs on your own device using WebGPU and ONNX Runtime
-                    <Cite of={["ort"]} />. It also means your videos never get uploaded anywhere.
+                    The website runs both models in the browser using WebGPU and ONNX
+                    Runtime
+                    <Cite of={["ort"]} />, with no backend behind it.
                   </p>
                   <p>
                     The hard part was size, since the original models are about 1.2 GB. I dropped the
@@ -178,7 +178,7 @@ export function InsidePage() {
             >
               <Table
                 caption="Detector on one 640 px frame, Chrome on an M1 MacBook"
-                head={["", "Download", "Time per frame"]}
+                head={["", "Size", "Time per frame"]}
                 rows={[
                   ["4-bit quantized operators", "64 MB", "0.84 s"],
                   ["8-bit quantized operators", "100 MB", "2.9 s"],
@@ -248,8 +248,7 @@ function Closing() {
           <p>
             There&rsquo;s a lot to figure out before that could work, like getting the models small
             enough to run on something you wear all day and saving where things are in a room instead
-            of in a video frame. It would also need to be private, which is a big reason I like that
-            everything here already stays on your device.
+            of in a video frame. It would also need to be private, which matters a lot for something that sees everything you do.
           </p>
         </div>
       </section>

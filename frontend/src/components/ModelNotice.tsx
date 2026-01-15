@@ -62,8 +62,8 @@ export function DownloadPrompt() {
       <p className="flex-1">
         {failure?.error ?? (
           <>
-            <strong className="font-semibold">One download is needed first.</strong> The vision
-            models ({formatBytes(total)}) run on your computer, so your videos never leave it.
+            <strong className="font-semibold">The models need to load first.</strong> The vision
+            models are {formatBytes(total)} and only load once.
           </>
         )}
       </p>
@@ -73,7 +73,7 @@ export function DownloadPrompt() {
         disabled={download.isPending}
         onClick={() => download.mutate()}
       >
-        {failure ? "Try again" : "Download models"}
+        {failure ? "Try again" : "Load models"}
       </Button>
     </Banner>
   );
