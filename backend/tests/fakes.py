@@ -50,7 +50,8 @@ def _color_vector(image: RgbArray) -> Vectors:
     r, g, b = (image[..., i].astype(np.float32) for i in range(3))
     strongest = np.maximum(np.maximum(r, g), b)
     gray = strongest - np.minimum(np.minimum(r, g), b) < 30
-    shares = [float(((c == strongest) & ~gray).mean()) for c in (r, g, b)]
+    # Near ties count for both, since video decoders round magenta differently.
+    shares = [float(((c > strongest - 10) & ~gray).mean()) for c in (r, g, b)]
     return _unit([*shares, float(gray.mean())])
 
 
