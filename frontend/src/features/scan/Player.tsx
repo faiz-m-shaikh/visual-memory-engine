@@ -23,7 +23,7 @@ interface PlayerProps {
 
 /** As large as the window allows without scrolling, leaving room for the list. */
 export const stageWidth = (ratio: number) =>
-  ({ "--stage": `calc(${ratio} * (100vh - 19rem))` }) as CSSProperties;
+  ({ "--stage": `calc(${ratio} * (100vh - 20.5rem))` }) as CSSProperties;
 
 /** The recording, with every object outlined in the frame that is actually showing. */
 export function Player(props: PlayerProps) {
